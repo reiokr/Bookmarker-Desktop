@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Launcher for Bookmarker Desktop (native Linux app)."""
+import os
+import sys
+
+# Prefer a Python that actually has PySide6 (the project's .venv may not have it).
+try:
+    import PySide6  # noqa: F401
+except ImportError:
+    if sys.executable != "/usr/bin/python3" and os.path.exists("/usr/bin/python3"):
+        os.execv("/usr/bin/python3", ["/usr/bin/python3", os.path.abspath(__file__), *sys.argv[1:]])
+    sys.stderr.write("PySide6 is required: install it with 'pip install -r requirements-desktop.txt'\n")
+    raise SystemExit(1)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from bookmarker_desktop.app import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

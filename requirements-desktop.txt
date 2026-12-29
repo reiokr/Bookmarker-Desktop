@@ -1,0 +1,6 @@
+# Dependencies for the native Linux desktop app (uses the system Python 3).
+# On Arch/CachyOS: sudo pacman -S --needed python-pyside6 python-requests python-beautifulsoup4
+# Optional (MPRIS media keys / desktop media widget): python-dbus python-gobject
+PySide6>=6.6
+requests>=2.31
+beautifulsoup4>=4.12
